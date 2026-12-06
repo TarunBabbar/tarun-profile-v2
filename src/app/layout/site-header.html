@@ -1,0 +1,61 @@
+<header class="site-head" [class.is-scrolled]="scrolled()" [class.is-open]="menuOpen()">
+  <div class="shell site-head__inner">
+    <a class="brand" routerLink="/" (click)="closeMenu()" aria-label="Tarun Kumar Babbar — home">
+      <span class="brand__mark">TKB</span>
+      <span class="brand__text">
+        <b>Tarun Kumar Babbar</b>
+        <small>AI QA Architect</small>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      @for (item of nav; track item.path) {
+        <a class="nav__link" [routerLink]="item.path" routerLinkActive="is-active">
+          <span class="nav__index">{{ item.index }}</span>
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <div class="head-actions">
+      <span class="status"><i aria-hidden="true"></i> Open to roles</span>
+      <button class="search" type="button" (click)="openSearchMenu()" aria-label="Search the site">
+        <kbd>⌘K</kbd>
+        <span>Search</span>
+      </button>
+      <button
+        class="menu-btn"
+        type="button"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="mobile-menu"
+        aria-label="Toggle menu"
+      >
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+@if (menuOpen()) {
+  <div class="mobile-menu" id="mobile-menu">
+    <nav class="mobile-menu__nav" aria-label="Mobile">
+      @for (item of nav; track item.path) {
+        <a [routerLink]="item.path" (click)="closeMenu()">
+          <span class="mono">{{ item.index }}</span>
+          <strong>{{ item.label }}</strong>
+          <em>{{ item.blurb }}</em>
+        </a>
+      }
+    </nav>
+    <div class="mobile-menu__foot">
+      <button class="link-arrow" type="button" (click)="openSearchMenu()">Search the site <span>→</span></button>
+      <div class="mobile-menu__socials">
+        @for (social of socials; track social.href) {
+          <a [href]="social.href" target="_blank" rel="noreferrer">{{ social.label }} ↗</a>
+        }
+      </div>
+      <p class="mono">{{ profile.location }} · {{ profile.availability }}</p>
+    </div>
+  </div>
+}

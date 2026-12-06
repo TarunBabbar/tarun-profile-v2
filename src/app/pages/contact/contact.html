@@ -1,0 +1,53 @@
+<header class="page-hero">
+  <div class="shell">
+    <span class="page-hero__index" aria-hidden="true">06</span>
+    <span class="kicker">Contact / 06</span>
+    <h1 class="display">Let's build <em>something.</em></h1>
+    <p class="page-hero__lead">{{ contact.lead }}</p>
+    <div class="page-hero__meta">
+      <span class="tag tag--acid">{{ profile.location }}</span>
+      <span class="tag">Responsive on LinkedIn</span>
+      <span class="tag">{{ profile.availability }}</span>
+    </div>
+  </div>
+</header>
+
+<section class="page-section">
+  <div class="shell">
+    <div class="open-to panel--acid panel" appReveal>
+      <span class="kicker">Open to</span>
+      <p>{{ contact.openTo }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="shell">
+    <div class="contact-links">
+      @for (social of socials; track social.href; let i = $index) {
+        <a class="contact-link" [href]="social.href" target="_blank" rel="noreferrer" appReveal [delay]="i * 60">
+          <span class="contact-link__num mono">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          <span class="contact-link__label display">{{ social.label }}</span>
+          <span class="contact-link__handle mono">{{ social.handle }}</span>
+          <span class="contact-link__arrow" aria-hidden="true">↗</span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="shell">
+    <div class="contact-note" appReveal>
+      <span class="contact-note__mark" aria-hidden="true">✦</span>
+      <div>
+        <span class="kicker">Based in</span>
+        <h2>{{ contact.note }}</h2>
+        <p>
+          The best conversations start with a real problem. If you are taking a team from manual regression to
+          AI-assisted quality, or building one platform multiple teams can onboard to, reach out on LinkedIn.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

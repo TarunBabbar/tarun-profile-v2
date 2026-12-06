@@ -1,0 +1,149 @@
+<section class="hero">
+  <div class="shell hero__grid">
+    <div class="hero__main">
+      <span class="kicker">AI QA Architect · {{ profile.location }}</span>
+
+      <h1 class="hero__name display" aria-label="Tarun Kumar Babbar">
+        <span class="hero__line">Tarun</span>
+        <span class="hero__line hero__line--indent">Kumar</span>
+        <span class="hero__line outline">Babbar</span>
+      </h1>
+
+      <p class="hero__role mono">{{ profile.role }}</p>
+
+      <div class="hero__badge">
+        <span class="hero__badge-mark">🏆</span>
+        <span>{{ profile.badge }}</span>
+      </div>
+
+      <p class="hero__lead">{{ profile.hero }}</p>
+
+      <div class="hero__actions">
+        <a class="btn btn--acid" routerLink="/apps">
+          Explore the systems <span class="btn__arrow">↗</span>
+        </a>
+        <a class="btn" href="https://qae2e.vercel.app" target="_blank" rel="noreferrer">
+          QAE2E live demo <span class="btn__arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <aside class="hero__side">
+      <div class="portrait">
+        <div class="portrait__frame">
+          <img [src]="profile.portrait" [alt]="profile.name + ' portrait'" width="720" height="900" />
+        </div>
+      </div>
+
+      <div class="hero__status panel">
+        <div>
+          <span class="num">Current</span>
+          <p>Solutions Architect at Coforge Limited</p>
+        </div>
+        <div>
+          <span class="num">Client</span>
+          <p>Xplor Technologies, Kharadi, Pune</p>
+        </div>
+        <span class="hero__open"><i></i>{{ profile.availability }}</span>
+      </div>
+    </aside>
+  </div>
+
+  <div class="shell hero__foot">
+    <div class="hero__socials">
+      @for (social of socials; track social.href) {
+        <a [href]="social.href" target="_blank" rel="noreferrer">{{ social.label }} ↗</a>
+      }
+    </div>
+    <span class="hero__scroll mono">Scroll <span aria-hidden="true">↓</span></span>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    @for (round of [0, 1]; track round) {
+      <div class="marquee__group">
+        @for (stat of stats; track $index) {
+          <span class="marquee__item"><strong>{{ stat.value }}</strong> {{ stat.label }} <em>◆</em></span>
+        }
+      </div>
+    }
+  </div>
+</div>
+
+<section class="section">
+  <div class="shell">
+    <div class="section-head" appReveal>
+      <div>
+        <span class="kicker">Positioning</span>
+        <h2>Quality engineering, rebuilt for the <em>AI era.</em></h2>
+      </div>
+      <p>
+        I combine 18+ years of test architecture with modern agentic AI — so quality is generated, evaluated and
+        maintained by systems that scale far beyond manual effort.
+      </p>
+    </div>
+
+    <div class="pillars">
+      @for (pillar of pillars; track pillar.index; let i = $index) {
+        <a class="pillar" [routerLink]="pillar.link" appReveal [delay]="i * 70">
+          <span class="pillar__index mono">{{ pillar.index }}</span>
+          <span class="pillar__glyph" aria-hidden="true">{{ pillar.glyph }}</span>
+          <h3>{{ pillar.title }}</h3>
+          <p>{{ pillar.body }}</p>
+          <span class="pillar__arrow" aria-hidden="true">↗</span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section systems">
+  <div class="shell">
+    <div class="section-head" appReveal>
+      <div>
+        <span class="kicker">Selected systems</span>
+        <h2>Built to run, not to <em>demo.</em></h2>
+      </div>
+      <a class="link-arrow" routerLink="/apps">All {{ appCount }} systems <span>→</span></a>
+    </div>
+
+    <div class="systems__list">
+      @for (app of homeApps; track app.id; let i = $index) {
+        <a class="system-row" routerLink="/apps" appReveal [delay]="i * 45">
+          <span class="system-row__num mono">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          <span class="system-row__name">
+            <strong>{{ app.name }}</strong>
+            <span>{{ app.tagline }}</span>
+          </span>
+          <span class="system-row__stack mono">{{ app.stack.slice(0, 3).join(' · ') }}</span>
+          <span class="system-row__badge mono">{{ app.badge || 'Source' }}</span>
+          <span class="system-row__arrow" aria-hidden="true">↗</span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section index-section">
+  <div class="shell">
+    <div class="section-head" appReveal>
+      <div>
+        <span class="kicker">The index</span>
+        <h2>Every section, its own <em>page.</em></h2>
+      </div>
+      <p>Jump straight to the part you need. Each section opens as a full page with the detail behind it.</p>
+    </div>
+
+    <nav class="index-list" aria-label="Site sections">
+      @for (item of nav; track item.path) {
+        <a class="index-row" [routerLink]="item.path">
+          <span class="index-row__num">{{ item.index }}</span>
+          <span class="index-row__title">{{ item.label }}</span>
+          <span class="index-row__blurb">{{ item.blurb }}</span>
+          <span class="index-row__arrow" aria-hidden="true">↗</span>
+        </a>
+      }
+    </nav>
+  </div>
+</section>

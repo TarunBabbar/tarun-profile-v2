@@ -1,0 +1,12 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="top" aria-hidden="true"></div>
+
+<app-site-header (openSearch)="paletteOpen.set(true)" />
+
+<main id="main">
+  <router-outlet />
+</main>
+
+<app-site-footer />
+
+<app-command-menu [open]="paletteOpen()" (close)="paletteOpen.set(false)" />

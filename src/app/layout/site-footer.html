@@ -1,0 +1,47 @@
+<footer class="foot">
+  <div class="shell">
+    <a class="foot__cta" routerLink="/contact">
+      <span class="kicker">Next move</span>
+      <h2>Let's build <em>something.</em></h2>
+      <span class="foot__cta-arrow" aria-hidden="true">↗</span>
+    </a>
+
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <span class="brand__mark">TKB</span>
+        <p>
+          AI QA Architect building agentic quality platforms and enterprise automation — from requirement to
+          release confidence.
+        </p>
+        <span class="mono">{{ profile.location }}</span>
+      </div>
+
+      <nav class="foot__col" aria-label="Footer">
+        <span class="foot__title mono">Index</span>
+        @for (item of nav; track item.path) {
+          <a [routerLink]="item.path"><span class="mono">{{ item.index }}</span> {{ item.label }}</a>
+        }
+      </nav>
+
+      <div class="foot__col">
+        <span class="foot__title mono">Elsewhere</span>
+        @for (social of socials; track social.href) {
+          <a [href]="social.href" target="_blank" rel="noreferrer">{{ social.label }} ↗</a>
+        }
+        <a href="https://qae2e.vercel.app" target="_blank" rel="noreferrer">QAE2E live demo ↗</a>
+      </div>
+
+      <div class="foot__col">
+        <span class="foot__title mono">Currently</span>
+        <p>{{ contact.note }}</p>
+        <span class="foot__badge"><i></i> {{ profile.availability }}</span>
+      </div>
+    </div>
+
+    <div class="foot__bottom">
+      <span class="mono">© {{ year }} Tarun Kumar Babbar</span>
+      <span class="mono">Angular · No tracking · Built to be read</span>
+      <a class="mono foot__top" href="#top">↑ Back to top</a>
+    </div>
+  </div>
+</footer>

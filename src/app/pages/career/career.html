@@ -1,0 +1,78 @@
+<header class="page-hero">
+  <div class="shell">
+    <span class="page-hero__index" aria-hidden="true">04</span>
+    <span class="kicker">Career / 04</span>
+    <h1 class="display">Six chapters. One <em>direction.</em></h1>
+    <p class="page-hero__lead">
+      From quality engineering to AI-augmented test architecture — building systems that ship quality at scale.
+    </p>
+    <div class="page-hero__meta">
+      <span class="tag tag--acid">18+ years</span>
+      <span class="tag">Infosys → TCS → Varian → Coupa → Coforge</span>
+      <span class="tag">Pune, India</span>
+    </div>
+  </div>
+</header>
+
+<div class="path" aria-label="Career path">
+  <div class="shell path__inner">
+    @for (step of path; track step; let i = $index) {
+      <span class="path__step mono">{{ step }}</span>
+      @if (i < path.length - 1) {
+        <span class="path__arrow" aria-hidden="true">→</span>
+      }
+    }
+  </div>
+</div>
+
+<section class="career-section">
+  <div class="shell">
+    <div class="career">
+      @for (role of roles; track role.period; let i = $index) {
+        <article class="role" [class.is-current]="role.current" [class.is-break]="role.kind === 'break'" appReveal>
+          <div class="role__rail">
+            <span class="role__period mono">{{ role.period }}</span>
+            @if (role.current) {
+              <span class="role__now mono"><i></i>Current</span>
+            }
+            <span class="role__count mono">{{ (i + 1).toString().padStart(2, '0') }} / {{ roles.length.toString().padStart(2, '0') }}</span>
+          </div>
+
+          <div class="role__body">
+            <h2>{{ role.title }}</h2>
+            <p class="role__company">
+              {{ role.company }}
+              @if (role.location) {
+                <span> · {{ role.location }}</span>
+              }
+            </p>
+
+            <ul class="role__points">
+              @for (point of role.points; track point) {
+                <li><span aria-hidden="true">—</span>{{ point }}</li>
+              }
+            </ul>
+
+            @if (role.pipelines?.length) {
+              <div class="pipelines">
+                <span class="pipelines__label mono">Agentic pipelines</span>
+                @for (pipeline of role.pipelines; track pipeline.name) {
+                  <details class="pipeline">
+                    <summary>
+                      <span>{{ pipeline.name }}</span>
+                      <em aria-hidden="true">+</em>
+                    </summary>
+                    <div class="pipeline__body">
+                      <p class="pipeline__flow">{{ pipeline.flow }}</p>
+                      <p class="pipeline__note">{{ pipeline.note }}</p>
+                    </div>
+                  </details>
+                }
+              </div>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

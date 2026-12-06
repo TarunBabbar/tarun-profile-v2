@@ -1,0 +1,93 @@
+<header class="page-hero">
+  <div class="shell">
+    <span class="page-hero__index" aria-hidden="true">01</span>
+    <span class="kicker">About / 01</span>
+    <h1 class="display">Architect of quality. <em>Builder of AI systems.</em></h1>
+    <p class="page-hero__lead">{{ profile.aboutLead }}</p>
+    <div class="page-hero__meta">
+      <span class="tag tag--acid">{{ profile.location }}</span>
+      <span class="tag">Solutions Architect · Coforge</span>
+      <span class="tag">Client: Xplor Technologies</span>
+      <span class="tag">{{ profile.availability }}</span>
+    </div>
+  </div>
+</header>
+
+<section class="page-section">
+  <div class="shell two-col">
+    <div class="sticky">
+      <div class="portrait">
+        <div class="portrait__frame">
+          <img [src]="profile.portrait" [alt]="profile.name + ' portrait'" width="720" height="900" />
+        </div>
+        <div class="portrait__caption mono">
+          <span>Tarun Kumar Babbar</span>
+          <span>Pune / IN</span>
+        </div>
+      </div>
+
+      <div class="panel about__status">
+        <span class="num">Currently</span>
+        <p>Solutions Architect at Coforge Limited</p>
+        <span class="num">On site</span>
+        <p>Xplor Technologies, Kharadi, Pune</p>
+        <span class="about__open"><i></i>{{ profile.availability }}</span>
+      </div>
+    </div>
+
+    <div class="about__body">
+      <blockquote class="about__quote" appReveal>
+        “I take quality from a <em>bottleneck</em> to an <em>accelerator.</em>”
+      </blockquote>
+
+      <div class="facts">
+        @for (fact of facts; track fact.title; let i = $index) {
+          <article class="fact" appReveal [delay]="i * 40">
+            <span class="fact__num mono">{{ (i + 1).toString().padStart(2, '0') }}</span>
+            <div>
+              <h3>{{ fact.title }}</h3>
+              <p>{{ fact.body }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="shell">
+    <div class="section-head" appReveal>
+      <div>
+        <span class="kicker">Capabilities</span>
+        <h2>What I <em>bring.</em></h2>
+      </div>
+      <p>
+        The working vocabulary: agentic pipelines, evaluated model output, and the architecture that keeps automation
+        maintainable at enterprise scale.
+      </p>
+    </div>
+
+    <div class="capabilities">
+      @for (cap of capabilities; track cap; let i = $index) {
+        <span class="cap" appReveal [delay]="(i % 6) * 30">
+          <span class="cap__num mono">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          {{ cap }}
+        </span>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="shell">
+    <div class="education panel" appReveal>
+      <span class="education__glyph" aria-hidden="true">{{ education.glyph }}</span>
+      <div>
+        <span class="num">Education</span>
+        <h2>{{ education.degree }}</h2>
+        <p>{{ education.school }}</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,57 @@
+<header class="page-hero">
+  <div class="shell">
+    <span class="page-hero__index" aria-hidden="true">05</span>
+    <span class="kicker">Interests / 05</span>
+    <h1 class="display">Beyond the <em>backlog.</em></h1>
+    <p class="page-hero__lead">{{ intro }}</p>
+    <div class="page-hero__meta">
+      <span class="tag tag--acid">Astrology</span>
+      <span class="tag">Numerology</span>
+      <span class="tag">Vastu</span>
+      <span class="tag">Akashic Records</span>
+      <span class="tag">Psychic Mastery</span>
+    </div>
+  </div>
+</header>
+
+<section class="page-section">
+  <div class="shell">
+    <div class="interests-intro" appReveal>
+      <span class="interests-intro__mark" aria-hidden="true">✦</span>
+      <div>
+        <span class="kicker">A parallel practice</span>
+        <p>{{ practice }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="shell">
+    <div class="interests">
+      @for (interest of interests; track interest.index; let i = $index) {
+        <article class="interest" appReveal [delay]="(i % 3) * 50">
+          <div class="interest__top">
+            <span class="interest__index mono">{{ interest.index }}</span>
+            <span class="interest__glyph" aria-hidden="true">{{ interest.glyph }}</span>
+          </div>
+          <h2>{{ interest.title }}</h2>
+          <p>{{ interest.body }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="shell">
+    <div class="learner panel" appReveal>
+      <span class="learner__quote display" aria-hidden="true">“</span>
+      <div class="learner__body">
+        <span class="kicker">A continuous learner</span>
+        <p>{{ learner }}</p>
+        <span class="learner__tag mono">The journey is never finished</span>
+      </div>
+    </div>
+  </div>
+</section>

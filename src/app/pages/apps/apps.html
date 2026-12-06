@@ -1,0 +1,77 @@
+<header class="page-hero">
+  <div class="shell">
+    <span class="page-hero__index" aria-hidden="true">02</span>
+    <span class="kicker">AI apps / 02</span>
+    <h1 class="display">Systems you can <em>run.</em></h1>
+    <p class="page-hero__lead">
+      Live applications I designed and built end-to-end. No code walls here — every entry opens a working demo, its
+      source on GitHub, or both. Explore what 18 years of QA thinking plus agentic AI can ship.
+    </p>
+    <div class="page-hero__meta">
+      <span class="tag tag--acid">{{ counts().live }} live demos</span>
+      <span class="tag">{{ counts().framework }} frameworks</span>
+      <span class="tag">{{ counts().source }} source-only builds</span>
+    </div>
+  </div>
+</header>
+
+<div class="apps__bar">
+  <div class="shell apps__bar-inner">
+    <div class="filters" role="tablist" aria-label="Filter applications">
+      @for (item of filters; track item.id) {
+        <button
+          type="button"
+          class="filter"
+          [class.is-active]="filter() === item.id"
+          (click)="filter.set(item.id)"
+          role="tab"
+          [attr.aria-selected]="filter() === item.id"
+        >
+          {{ item.label }}
+          <span>{{ counts()[item.id] }}</span>
+        </button>
+      }
+    </div>
+    <span class="mono apps__count">{{ filtered().length.toString().padStart(2, '0') }} shown</span>
+  </div>
+</div>
+
+<section class="apps">
+  <div class="shell">
+    <div class="apps__list">
+      @for (app of filtered(); track app.id; let i = $index) {
+        <article class="app" appReveal [delay]="(i % 5) * 40">
+          <span class="app__num mono">{{ (i + 1).toString().padStart(2, '0') }}</span>
+
+          <div class="app__main">
+            <div class="app__title-row">
+              <h2>{{ app.name }}</h2>
+              <span class="app__badge mono" [class.is-live]="app.category === 'live'">{{ app.badge || 'Source' }}</span>
+            </div>
+            <p class="app__tagline">{{ app.tagline }}</p>
+            <p class="app__desc">{{ app.description }}</p>
+            <div class="app__stack">
+              @for (tech of app.stack; track tech) {
+                <span class="tag">{{ tech }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="app__links">
+            @if (app.live) {
+              <a class="app__link" [href]="app.live" target="_blank" rel="noreferrer">Live demo <span>↗</span></a>
+            }
+            @if (app.source) {
+              <a class="app__link" [href]="app.source" target="_blank" rel="noreferrer">Source <span>↗</span></a>
+            }
+          </div>
+        </article>
+      }
+    </div>
+
+    <p class="apps__note mono">
+      Every system is built end-to-end. More experiments and frameworks live on
+      <a href="https://github.com/TarunBabbar" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </p>
+  </div>
+</section>

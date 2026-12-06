@@ -1,0 +1,56 @@
+@if (open()) {
+  <div class="palette" (click)="close.emit()">
+    <div
+      class="palette__box"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search the site"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="palette__head">
+        <span class="mono">Search / jump</span>
+        <kbd>ESC</kbd>
+      </div>
+
+      <input
+        #search
+        class="palette__input"
+        type="text"
+        [value]="query()"
+        (input)="onQuery($any($event.target).value)"
+        (keydown)="onKeydown($event)"
+        placeholder="Pages, systems, skills, links…"
+        aria-label="Search"
+        autocomplete="off"
+        spellcheck="false"
+      />
+
+      <div class="palette__list" role="listbox" aria-label="Results">
+        @for (item of items(); track item.key; let i = $index) {
+          <button
+            type="button"
+            class="palette__item"
+            [class.is-active]="i === active()"
+            (mouseenter)="active.set(i)"
+            (click)="go(item)"
+            role="option"
+            [attr.aria-selected]="i === active()"
+          >
+            <span class="palette__group mono">{{ item.group }}</span>
+            <span class="palette__label">{{ item.label }}</span>
+            <span class="palette__meta">{{ item.meta }}</span>
+            <span class="palette__arrow" aria-hidden="true">↗</span>
+          </button>
+        } @empty {
+          <p class="palette__empty">No match for “{{ query() }}”. Try “apps”, “RAG” or “career”.</p>
+        }
+      </div>
+
+      <div class="palette__foot mono">
+        <span>↑ ↓ navigate</span>
+        <span>↵ open</span>
+        <span>esc close</span>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,55 @@
+<header class="page-hero">
+  <div class="shell">
+    <span class="page-hero__index" aria-hidden="true">03</span>
+    <span class="kicker">Skills / 03</span>
+    <h1 class="display">The <em>toolkit.</em></h1>
+    <p class="page-hero__lead">
+      Enterprise-grade automation meets modern AI — agent orchestration, evaluated LLM output, and full-stack testing.
+    </p>
+    <div class="page-hero__meta">
+      <span class="tag tag--acid">{{ groups.length }} disciplines</span>
+      <span class="tag">{{ allTools.length }} tools and practices</span>
+      <span class="tag">Agentic · Automated · Evaluated</span>
+    </div>
+  </div>
+</header>
+
+<section class="page-section">
+  <div class="shell">
+    <div class="skills">
+      @for (group of groups; track group.index; let i = $index) {
+        <article class="skill-group" appReveal [delay]="(i % 2) * 60">
+          <header class="skill-group__head">
+            <span class="skill-group__index display" aria-hidden="true">{{ group.index }}</span>
+            <div>
+              <span class="mono skill-group__meta">{{ group.glyph }} · {{ group.items.length }} entries</span>
+              <h2>{{ group.title }}</h2>
+            </div>
+          </header>
+
+          <ul class="skill-group__list">
+            @for (item of group.items; track item; let n = $index) {
+              <li>
+                <span class="mono">{{ (n + 1).toString().padStart(2, '0') }}</span>
+                <span>{{ item }}</span>
+                <em aria-hidden="true">◆</em>
+              </li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    @for (round of [0, 1]; track round) {
+      <div class="marquee__group">
+        @for (tool of marqueeTools; track $index) {
+          <span class="marquee__item"><em>◆</em> {{ tool }}</span>
+        }
+      </div>
+    }
+  </div>
+</div>
