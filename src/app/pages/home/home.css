@@ -1,6 +1,6 @@
 .hero {
   position: relative;
-  padding-top: calc(var(--header) + clamp(36px, 6vw, 84px));
+  padding-top: calc(var(--header) + clamp(20px, 2.5vw, 48px));
   padding-bottom: clamp(32px, 4vw, 56px);
   overflow: hidden;
 }
@@ -9,7 +9,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
   gap: clamp(32px, 5vw, 84px);
-  align-items: center;
+  align-items: start;
 }
 
 .hero__name {
